@@ -12,9 +12,15 @@ import {
   View,
 } from "react-native";
 
+type todoListTypes = {
+  id: string;
+  text: string;
+  done: boolean;
+};
+
 export default function App() {
-  const [task, setTask] = useState("");
-  const [todos, setTodos] = useState([]);
+  const [task, setTask] = useState<string>("");
+  const [todos, setTodos] = useState<todoListTypes[]>([]);
 
   // Ladda todos vid start
   useEffect(() => {
@@ -23,7 +29,7 @@ export default function App() {
 
   // Spara todos varje gång listan ändras
   useEffect(() => {
-    saveTodos(todos);
+    saveTodos(todos as any); // Fix this any!
   }, [todos]);
 
   const addTodo = () => {
@@ -33,7 +39,7 @@ export default function App() {
     setTask("");
   };
 
-  const toggleTodo = (id) => {
+  const toggleTodo = (id: string) => {
     setTodos(
       todos.map((todo) =>
         todo.id === id ? { ...todo, done: !todo.done } : todo
@@ -41,11 +47,11 @@ export default function App() {
     );
   };
 
-  const deleteTodo = (id) => {
+  const deleteTodo = (id: string) => {
     setTodos(todos.filter((todo) => todo.id !== id));
   };
 
-  const saveTodos = async (todosToSave) => {
+  const saveTodos = async (todosToSave: string) => {
     try {
       await AsyncStorage.setItem("todos", JSON.stringify(todosToSave));
     } catch (e) {
@@ -141,4 +147,5 @@ const styles = StyleSheet.create({
     color: "white",
   },
   todoText: { fontSize: 18, color: "white" },
+  iconBtn: { padding: 10 },
 });
